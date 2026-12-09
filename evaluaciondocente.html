@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación Docente | CBTIS - Ago 2026 Ene 2027</title>
+<link rel="stylesheet" href="evaluaciondocentes.css">
+</head>
+<body>
+<div class="top">
+<span class="badge">CBTIS • DOCENTES AGO 2026 - ENE 2027 • EVALUACIÓN OFICIAL</span>
+<h1>EVALÚA A<br><span>TUS DOCENTES</span></h1>
+<p class="sub">Proyecto de <b style="color:#fff">ANTHONY ZEPEDA y SAÚL MEDELLÍN</b> • Elige tu grupo, evalúa a cada uno de tus profes con honestidad y ayuda a mejorar tu escuela. Tus respuestas son anónimas.</p>
+
+<div id="pantalla-grupos" class="card">
+<div class="grid">
+<div>
+<label>1. ¿Cómo te llamas? (opcional)</label>
+<input id="alumno" placeholder="Ej: Anthony Zepeda">
+<p class="muted" style="margin-top:14px">👇 Elige tu grupo dándole click:</p>
+</div>
+<div style="background:#0a1230;color:#fff;border-radius:18px;padding:18px">
+<h3 style="color:#f5c542">¿Cómo funciona?</h3>
+<p style="margin:10px 0;line-height:1.6;color:#dbeafe">1. Eliges tu grupo<br>2. Te salen tus profes con su materia<br>3. Evalúas a cada uno una sola vez: 10 preguntas del 1 al 5 + 5 abiertas<br>4. Al final ves tu resumen y puedes imprimir</p>
+<span class="badge2">100% Anónimo • 19 Grupos • Sin registro • Sin repetir profes</span>
+</div>
+</div>
+<div id="listaGrupos" style="margin-top:14px"></div>
+</div>
+
+<div id="pantalla-profes" class="card hidden">
+<button class="btn btn3" style="width:auto" onclick="ir('pantalla-grupos')">← Cambiar grupo</button>
+<h2 id="tituloGrupo" style="margin:12px 0 4px"></h2>
+<p class="muted" id="subGrupo"></p>
+<div style="margin:14px 0"><div class="progress"><div id="barra"></div></div><p class="muted" id="textoProgreso" style="margin-top:6px"></p></div>
+<div id="listaProfes"></div>
+<button class="btn" onclick="verResumen()">VER MI RESUMEN FINAL →</button>
+</div>
+
+<div id="pantalla-eval" class="card hidden">
+<button class="btn btn3" style="width:auto" onclick="ir('pantalla-profes')">← Volver a mis profes</button>
+<div id="headerProfe" style="margin-top:14px"></div>
+<div id="preguntas"></div>
+<label>Comentarios finales (opcional)</label><textarea id="comentFinal" placeholder="Algo más que quieras decir de este profe..."></textarea>
+<button class="btn" style="margin-top:14px" onclick="guardarEval()">GUARDAR EVALUACIÓN Y SEGUIR →</button>
+</div>
+
+<div id="pantalla-resumen" class="card hidden">
+<h2>¡Gracias, <span id="nombreResumen">alumno</span>! 🎉</h2>
+<p class="muted">Terminaste tu evaluación.</p>
+<div class="kpi"><div><b id="k1">0</b><br>Profes evaluados</div><div><b id="k2">0</b><br>Promedio general</div><div><b id="k3">0</b><br>Preguntas contestadas</div></div>
+<div id="detalleResumen"></div>
+<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn" onclick="window.print()">🖨️ IMPRIMIR / GUARDAR PDF</button><button class="btn btn2" onclick="location.reload()">↻ EVALUAR OTRO GRUPO</button></div>
+<p class="muted" style="margin-top:12px;text-align:center">Proyecto de Anthony Zepeda y Saúl Medellín • CBTIS • Ago 2026 - Ene 2027</p>
+</div>
+</div>
+<script src="evaluaciondocentes.js"></script>
+</body>
+</html>
